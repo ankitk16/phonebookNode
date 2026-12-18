@@ -1,7 +1,11 @@
 
 const express = require('express')
+//middlewhere library for logging stuff
+const morgan = require('morgan')
 const app = express()
 app.use(express.json())
+morgan.token('body', (request) => new String(JSON.stringify(request.body)))
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
 
 
 let persons = [
