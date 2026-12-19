@@ -7,6 +7,11 @@ app.use(express.json())
 morgan.token('body', (request) => new String(JSON.stringify(request.body)))
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
 
+//use cor middlewhere for frontend and backend talk
+//we will need to use command npm install cors for this to work
+const cors = require('cors')
+app.use(cors())
+
 
 let persons = [
     { 
