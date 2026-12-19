@@ -9,8 +9,8 @@ app.use(morgan(':method :url :status :res[content-length] - :response-time ms :b
 
 //use cor middlewhere for frontend and backend talk
 //we will need to use command npm install cors for this to work
-const cors = require('cors')
-app.use(cors())
+//const cors = require('cors')
+//app.use(cors())
 
 
 //for static front end to work
@@ -118,7 +118,7 @@ app.post('/api/persons', (request, response) => {
 
 
 
-const PORT = process.env.PORT || 300
+const PORT = process.env.PORT || 3001
 
 app.listen(PORT, ()=>{
     console.log(`Server ruuning on port ${PORT}`)
