@@ -13,6 +13,11 @@ const cors = require('cors')
 app.use(cors())
 
 
+//for static front end to work
+app.use(express.static('dist'))
+
+
+//main data
 let persons = [
     { 
       "id": "1",
