@@ -67,6 +67,8 @@ app.delete('/api/persons/:id', (request, response) => {
     response.status(204).send()
 })
 
+
+//post new numbers
 app.post('/api/persons', (request, response) => {
     console.log("post request arrived")
     const body = request.body
@@ -78,24 +80,24 @@ app.post('/api/persons', (request, response) => {
     }
 
     //if name already exists
-    console.log('Incoming body:', request.body)
-    console.log('Persons before request:', persons)
+    /* 
     const nameExists = persons.find(person => person.name === body.name)
     console.log(`nameExist is ${nameExists}`)
     if (nameExists){
         return response.status(400).json({
             error: 'name must be unique'})
     }
+            */
 
     //correct path so store entry
-    const person = {
+    const person = Person({
         name: body.name,
         number: body.number,
-        id: generateId()
-    }
+    })
     console.log(`person's name is ${body.name}`)
-    persons = persons.concat(person)
-    response.json(person)
+    person.save().then(newPerson => {
+        response.json(person)
+    })
 })
 
 
