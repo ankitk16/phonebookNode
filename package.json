@@ -17,5 +17,11 @@
     "express": "^5.3.0",
     "mongoose": "^9.13.6",
     "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
   }
 }
