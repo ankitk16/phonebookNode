@@ -20,7 +20,6 @@ app.use(express.static('dist'))
 
 //import MongoDB database
 const Person = require('./models/person')
-const { default: persons } = require('../phonebook/src/services/persons')
 
 
 //helper functions
