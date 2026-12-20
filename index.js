@@ -77,35 +77,22 @@ app.delete('/api/persons/:id', (request, response, next) => {
 
 
 //post new numbers
-app.post('/api/persons', (request, response) => {
-    console.log("post request arrived")
+app.post('/api/persons', (request, response,next) => {
+    //console.log("post request arrived")
     const body = request.body
 
-    //if name or number is missing 
-    if(!body.name || !body.number) {
-        return response.status(400).json({
-            error: 'name or number is missing'})
-    }
-
-    //if name already exists
-    /* 
-    const nameExists = persons.find(person => person.name === body.name)
-    console.log(`nameExist is ${nameExists}`)
-    if (nameExists){
-        return response.status(400).json({
-            error: 'name must be unique'})
-    }
-            */
-
-    //correct path so store entry
+    //validation is done by MongoDB
+    //Validation error handeled by errorHandler
     const person = Person({
         name: body.name,
         number: body.number,
     })
     console.log(`person's name is ${body.name}`)
-    person.save().then(newPerson => {
+    person.save()
+      .then(newPerson => {
         response.json(person)
-    })
+      })
+      .catch(error => next(error))
 })
 
 
@@ -126,7 +113,6 @@ app.put('/api/persons/:id', (request, response, next) => {
         })
      })
      .catch(error => next(error))
-    
 })
 
 
@@ -147,9 +133,13 @@ const errorHandler = (error, request, response, next) => {
         return response.status(400).send({
             error: "malformatted id"
         })
+    } else {
+        response.status(400).json({
+            error: error.message
+        })
     }
+    next(error)
 }
-
 app.use(errorHandler)
 
 
